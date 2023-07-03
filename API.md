@@ -34,7 +34,10 @@ API 调用者会被分配一对 `client_id` 与 `client_secret`，供生成身�
 
 再假设生成的包含身份认证信息的 JWT token 为：`eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjbGl`
 
-那么最终的 `Authorization Header` 字段内容为：`Bearer v5u4jtrh5d3gxokmcnvxsbpoxe:eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9`
+那么最终的 `Authorization Header` 字段内容为：
+```
+Bearer v5u4jtrh5d3gxokmcnvxsbpoxe:eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9
+```
 
 ### JWT Token
 [Authorization Header](#Authorization-Header) 中提到的 `<encoded JWT token>`（下文简称 token）使用 [JWT](https://jwt.io/) 生成，在 Payload 中包含身份认证信息。
