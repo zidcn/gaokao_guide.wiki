@@ -57,4 +57,71 @@ eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjbGllbnRfaWQiOiJ2NXU0anRyaDVkM2d4b2ttY25
 注册和短信登录需要向用户发送短信验证码。要使用发送短信的接口，需要调用者提供用户通过阿里云人机验证服务后获得的相关参数，关于如何使用阿里云人机验证服务可见[官方文档](https://help.aliyun.com/product/28308.html?spm=a2c4g.193144.0.0)。
 
 ### 错误信息
-TODO
+请求 API 中产生的错误可以分为三个层面：
+  - 客户端层面错误
+  - 服务端收到请求但拒绝处理，返回错误
+  - 服务端收到请求并处理，内容结果中包含错误
+
+#### 客户端层面错误
+GraphQL 会针对语法、请求参数等进行检查，若有错误则不会向服务端发送请求，而直接反馈错误信息。
+
+以下的示例为设置了错误的返回字段后产生的错误结果：
+```json
+{
+  "errors": [
+    {
+      "locations": [
+        {
+          "column": 5,
+          "line": 4
+        }
+      ],
+      "message": "Cannot query field \"levels\" on type \"Major\". Did you mean \"level\"?"
+    },
+    {
+      "locations": [
+        {
+          "column": 5,
+          "line": 5
+        }
+      ],
+      "message": "Cannot query field \"names\" on type \"Major\". Did you mean \"name\"?"
+    }
+  ]
+}
+```
+
+#### 服务端收到请求但拒绝处理，返回错误
+若请求的接口未通过身份认证或权限的要求，则服务端会在请求的字段中返回空值结果，并在`errors`字段中返回相应错误。
+
+目前定义的错误代码及错误信息如下：
+| code  | message | 说明 |
+| ------------- | ------------- | ------------- |
+| 400  | 未知的 API 调用方  | 未在 Authorization Header 中正确设置 client_id |
+| 401  | 用户未登录  | 未在 Authorization Header 中正确设置 user_token |
+
+**目前所有接口均需验证 API Client 身份（即设置`client_id`），需要验证登录用户身份（即设置`user_token`）的接口会在接口文档中进行说明。**
+
+以下的示例为未在登录状态下（未设置`user_token`）请求一个要求登录的接口返回的错误结果：
+```json
+{
+  "data": {
+    "majors": null
+  },
+  "errors": [
+    {
+      "code": 401,
+      "locations": [
+        {
+          "column": 3,
+          "line": 2
+        }
+      ],
+      "message": "用户未登录",
+      "path": [
+        "majors"
+      ]
+    }
+  ]
+}
+```
