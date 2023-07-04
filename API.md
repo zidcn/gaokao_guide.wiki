@@ -53,6 +53,8 @@ Bearer v5u4jtrh5d3gxokmcnvxsbpoxe:eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9
 ```
 eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjbGllbnRfaWQiOiJ2NXU0anRyaDVkM2d4b2ttY252eHNicG94ZSIsInVzZXJfdG9rZW4iOiJmZklVSzgzTGhsaVhpUG1SY0xHVERLd0dtRGRrRDVLOTdyczNYeDF0OWs4IiwiYXVkIjoiSm9rZW4iLCJleHAiOjE2ODgzNjAwNTEsImlhdCI6MTY4ODM1Mjg1MSwiaXNzIjoiSm9rZW4iLCJqdGkiOiIydG4zbnU5dTdpcm82cmNrNWMwMDAxazEiLCJuYmYiOjE2ODgzNTI4NTF9.0NnfKlJQ6u91NAJSMeimCQhxJ8w5UP0jXsp77FOVTfc
 ```
+### 发送短信
+注册和短信登录需要向用户发送短信验证码。要使用发送短信的接口，需要调用者提供用户通过阿里云人机验证服务后获得的相关参数，关于如何使用阿里云人机验证服务可见[官方文档](https://help.aliyun.com/product/28308.html?spm=a2c4g.193144.0.0)。
 
 ### 错误信息
 TODO
