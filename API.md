@@ -56,6 +56,13 @@ eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjbGllbnRfaWQiOiJ2NXU0anRyaDVkM2d4b2ttY25
 ### 发送短信
 注册和短信登录需要向用户发送短信验证码。要使用发送短信的接口，需要调用者提供用户通过阿里云人机验证服务后获得的相关参数，关于如何使用阿里云人机验证服务可见[官方文档](https://help.aliyun.com/product/28308.html?spm=a2c4g.193144.0.0)。
 
+### 关于返回数据分页
+需要实现分页的数据类型（所有名称符合`xxxConnection`格式的返回类型）均依照 Relay 的 [Connection](https://relay.dev/graphql/connections.htm) 实现了分页。此类型一定会包含四个[分页相关参数](https://relay.dev/graphql/connections.htm#sec-Arguments)：
+  -`first`
+  -`after`
+  -`last`
+  -`before`
+
 ### 错误信息
 请求 API 中产生的错误可以分为三个层面：
   - 客户端层面错误
