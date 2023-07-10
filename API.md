@@ -58,10 +58,10 @@ eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjbGllbnRfaWQiOiJ2NXU0anRyaDVkM2d4b2ttY25
 
 ### 关于返回数据分页
 需要实现分页的数据类型（所有名称符合`xxxConnection`格式的返回类型）均依照 Relay 的 [Connection](https://relay.dev/graphql/connections.htm) 实现了分页。此类型一定会包含四个[分页相关参数](https://relay.dev/graphql/connections.htm#sec-Arguments)：
-  -`first`
-  -`after`
-  -`last`
-  -`before`
+  - `first`
+  - `after`
+  - `last`
+  - `before`
 
 ### 错误信息
 请求 API 中产生的错误可以分为三个层面：
