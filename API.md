@@ -36,7 +36,7 @@ API 调用者会被分配一对 `client_id` 与 `client_secret`，供生成身�
 
 那么最终的 `Authorization Header` 字段内容为：
 ```
-Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9
+Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjbGl
 ```
 
 ### JWT Token
