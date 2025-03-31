@@ -25,7 +25,7 @@ GraphQL 对主流语言均有支持，具体可查看 https://graphql.org/code/
 API 调用者会被分配一对 `client_id` 与 `client_secret`，供生成身份认证信息使用。
 
 ### Authorization Header
-`Authorization Header` 字段内容的格式为： `Bearer <client_id>:<encoded JWT token>`
+`Authorization Header` 字段内容的格式为： `Bearer <encoded JWT token>`
 例如，假设我们有如下信息：
 
 | client_id  | client_secret |
@@ -36,7 +36,7 @@ API 调用者会被分配一对 `client_id` 与 `client_secret`，供生成身�
 
 那么最终的 `Authorization Header` 字段内容为：
 ```
-Bearer v5u4jtrh5d3gxokmcnvxsbpoxe:eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9
+Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9
 ```
 
 ### JWT Token
@@ -45,7 +45,7 @@ Bearer v5u4jtrh5d3gxokmcnvxsbpoxe:eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9
   - 签名算法：HMAC SHA256
   - 使用的 secret： 分配的`client_secret`
   - 定义的承载身份认证信息的 Claims：
-    - `client_id`: 即分配的 `client_id`，用以识别 API 调用者身份，必须与 `Authorization Header` 中冒号`:`前设置的 `client_id` 值相同。所有的 API 接口调用均须提供。
+    - `client_id`: 即分配的 `client_id`，用以识别 API 调用者身份，所有的 API 接口调用均须提供。
     - `user_token` 调用用户登录接口获得的 user_token，用以识别已登录用户的身份，默认半年有效期。只有必须已登录用户才允许调用的 API 接口才需要提供。
   - 一些 JWT [Registered claims](https://tools.ietf.org/html/rfc7519#section-4.1)，如 `exp` 设置整个 token 的过期时间，虽非必须但也建议设置。
 
@@ -104,8 +104,8 @@ GraphQL 会针对语法、请求参数等进行检查，若有错误则不会向
 目前定义的错误代码及错误信息如下：
 | code  | message | 说明 |
 | ------------- | ------------- | ------------- |
-| 400  | 未知的 API 调用方  | 未在 Authorization Header 中正确设置 client_id |
-| 401  | 用户未登录  | 未在 Authorization Header 中正确设置 user_token |
+| 400  | 未知的 API 调用方  | 未在 Authorization Header 的 token 中正确设置 client_id |
+| 401  | 用户未登录  | 未在 Authorization Header 的 token 中正确设置 user_token |
 
 **目前所有接口均需验证 API Client 身份（即设置`client_id`），需要验证登录用户身份（即设置`user_token`）的接口会在接口文档中进行说明。**
 
