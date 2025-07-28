@@ -4,7 +4,7 @@ API 接口使用 [GraphQL](https://graphql.org/) 实现。相关详细资料介�
   - https://graphql.cn/
 
 ### API 接口地址
-https://www.xunlusy.com/api
+https://www.xunlusy.com/api/graphql
 
 **使用 API**
 GraphQL 对主流语言均有支持，具体可查看 https://graphql.org/code/
