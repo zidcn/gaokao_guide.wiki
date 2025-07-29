@@ -1,5 +1,5 @@
 ## 认证授权
-获取授权 token，在请求中设置 `Authorization` header，格式为 `Bearer TOKEN_VALUE`。 假设 token 值为`ffffffffffff`, 则需要设置的 `Authorization` header的值为：`Bearer ffffffffffff`
+获取授权 token，在请求中设置 `Authorization` header，格式为 `Bearer TOKEN_VALUE`。 假设 token 值为`ffffffffffff`, 则需要设置的 `Authorization` header的值为 `Bearer ffffffffffff`
 
 ## 接口
 
